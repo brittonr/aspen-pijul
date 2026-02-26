@@ -9,7 +9,6 @@ description = "Pijul: Native patch-based version control for Aspen"
 # Core Aspen types
 aspen-core = { workspace = true }
 aspen-blob = { workspace = true }
-aspen-constants = { workspace = true }
 aspen-forge = { workspace = true }
 
 # P2P networking
@@ -19,8 +18,9 @@ iroh-gossip = "0.95"
 iroh-blobs = "0.97"
 
 # Pijul native VCS
+jiff = "0.2"
 libpijul = "1.0.0-beta"
-sanakirja = "1.4"
+sanakirja = "2.0.0-beta"
 zstd-seekable = "0.1"
 canonical-path = "2.0"
 lru = "0.16"

@@ -72,6 +72,11 @@ pub const MAX_PRISTINE_VERTICES: u64 = 100_000_000;
 // Sync and Network Limits
 // ============================================================================
 
+/// Maximum number of changes to sort topologically in one pass.
+///
+/// Tiger Style: Bounds CPU and memory for Kahn's algorithm on the change DAG.
+pub const MAX_PIJUL_CHANGES_PER_SORT: u32 = 10_000;
+
 /// Maximum number of changes to request in a single sync batch.
 ///
 /// Tiger Style: Limits memory usage during sync operations.

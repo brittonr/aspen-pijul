@@ -35,7 +35,7 @@ use libpijul::pristine::ChannelTxnT;
 use libpijul::pristine::Hash as PijulHash;
 use libpijul::pristine::MutTxnT;
 use libpijul::pristine::TxnT;
-use libpijul::pristine::sanakirja::MutTxn;
+use libpijul::pristine::sanakirja::MutTxn0;
 use libpijul::pristine::sanakirja::Pristine;
 use libpijul::pristine::sanakirja::Txn;
 use parking_lot::RwLock;
@@ -300,7 +300,7 @@ impl PristineHandle {
     /// Arc-wrapped transactions are needed for libpijul's record API
     /// which requires shared ownership of the transaction across
     /// multiple operations.
-    pub fn arc_txn_begin(&self) -> PijulResult<ArcTxn<MutTxn<()>>> {
+    pub fn arc_txn_begin(&self) -> PijulResult<ArcTxn<MutTxn0>> {
         self.pristine.arc_txn_begin().map_err(|e| PijulError::BeginTransaction {
             repo_id: self.repo_id.to_string(),
             txn_kind: "arc".to_string(),
@@ -444,7 +444,7 @@ impl ReadTxn {
 /// Allows modifying the pristine state. Changes must be committed
 /// with `commit()` to be persisted.
 pub struct WriteTxn {
-    txn: MutTxn<()>,
+    txn: MutTxn0,
     repo_id: RepoId,
 }
 
@@ -458,7 +458,7 @@ impl WriteTxn {
     ///
     /// If the channel exists, it is returned. Otherwise, a new empty
     /// channel is created.
-    pub fn open_or_create_channel(&mut self, name: &str) -> PijulResult<ChannelRef<MutTxn<()>>> {
+    pub fn open_or_create_channel(&mut self, name: &str) -> PijulResult<ChannelRef<MutTxn0>> {
         self.txn.open_or_create_channel(name).map_err(|e| PijulError::OpenOrCreateChannel {
             channel: name.to_string(),
             message: e.to_string(),
@@ -468,7 +468,7 @@ impl WriteTxn {
     /// Load a channel by name.
     ///
     /// Returns `None` if the channel does not exist.
-    pub fn load_channel(&self, name: &str) -> PijulResult<Option<ChannelRef<MutTxn<()>>>> {
+    pub fn load_channel(&self, name: &str) -> PijulResult<Option<ChannelRef<MutTxn0>>> {
         self.txn.load_channel(name).map_err(|e| PijulError::LoadChannel {
             channel: name.to_string(),
             message: e.to_string(),
@@ -478,7 +478,7 @@ impl WriteTxn {
     /// Fork a channel.
     ///
     /// Creates a new channel with the same state as the source channel.
-    pub fn fork_channel(&mut self, source: &str, dest: &str) -> PijulResult<ChannelRef<MutTxn<()>>> {
+    pub fn fork_channel(&mut self, source: &str, dest: &str) -> PijulResult<ChannelRef<MutTxn0>> {
         let source_channel = self.load_channel(source)?.ok_or_else(|| PijulError::ChannelNotFound {
             channel: source.to_string(),
         })?;
@@ -537,12 +537,12 @@ impl WriteTxn {
     /// Get a mutable reference to the underlying transaction.
     ///
     /// For advanced use cases requiring direct libpijul access.
-    pub fn txn_mut(&mut self) -> &mut MutTxn<()> {
+    pub fn txn_mut(&mut self) -> &mut MutTxn0 {
         &mut self.txn
     }
 
     /// Get a reference to the underlying transaction.
-    pub fn txn(&self) -> &MutTxn<()> {
+    pub fn txn(&self) -> &MutTxn0 {
         &self.txn
     }
 }

@@ -245,7 +245,7 @@ impl<B: BlobStore> ChangeRecorder<B> {
         let header = ChangeHeader {
             message: message.to_string(),
             description: None,
-            timestamp: chrono::Utc::now(),
+            timestamp: jiff::Timestamp::now(),
             authors: vec![Author(author_map)],
         };
 

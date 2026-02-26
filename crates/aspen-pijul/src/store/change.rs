@@ -417,7 +417,7 @@ impl<B: BlobStore, K: KeyValueStore + ?Sized> PijulStore<B, K> {
         // Unrecord the change using MutTxnTExt trait method
         let result = {
             let txn_inner = txn.txn_mut();
-            txn_inner.unrecord(&store, &channel_ref, &pijul_hash, 0).map_err(|e| PijulError::UnrecordFailed {
+            txn_inner.unrecord(&store, &channel_ref, &pijul_hash, 0, &libpijul::working_copy::Sink {}).map_err(|e| PijulError::UnrecordFailed {
                 message: format!("{:?}", e),
             })?
         };

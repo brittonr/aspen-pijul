@@ -547,7 +547,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "aspen-blob",
- "aspen-constants",
  "aspen-core",
  "aspen-forge",
  "aspen-testing",
@@ -562,6 +561,7 @@ dependencies = [
  "iroh-base",
  "iroh-blobs",
  "iroh-gossip",
+ "jiff",
  "libpijul",
  "lru",
  "n0-future",
@@ -569,7 +569,7 @@ dependencies = [
  "postcard",
  "rand 0.9.2",
  "regex",
- "sanakirja 1.4.3",
+ "sanakirja",
  "serde",
  "serde_json",
  "snafu",
@@ -2085,16 +2085,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs2"
-version = "0.4.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9564fc758e15025b46aa6643b1b77d047d1a56a1aea6e01002ac0c7026876213"
-dependencies = [
- "libc",
- "winapi",
-]
-
-[[package]]
 name = "fs4"
 version = "0.6.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3574,7 +3564,7 @@ dependencies = [
  "pijul-macros",
  "rand 0.9.2",
  "regex",
- "sanakirja 2.0.0-beta",
+ "sanakirja",
  "serde",
  "serde_derive",
  "serde_json",
@@ -5282,21 +5272,6 @@ dependencies = [
 
 [[package]]
 name = "sanakirja"
-version = "1.4.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "81aaf70d064e2122209f04d01fd91e8908e7a327b516236e1cbc0c3f34ac6d11"
-dependencies = [
- "fs2",
- "log",
- "memmap2",
- "parking_lot 0.11.2",
- "sanakirja-core 1.4.1",
- "serde",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "sanakirja"
 version = "2.0.0-beta"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4fc53a1e7a19d27c070749c0d2717427d1612c9b100274b205dbb438e605e34a"
@@ -5308,16 +5283,10 @@ dependencies = [
  "log",
  "memmap2",
  "parking_lot 0.11.2",
- "sanakirja-core 2.0.0-beta",
+ "sanakirja-core",
  "serde",
  "thiserror 1.0.69",
 ]
-
-[[package]]
-name = "sanakirja-core"
-version = "1.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8376db34ae3eac6e7bd91168bc638450073b708ce9fb46940de676f552238bf5"
 
 [[package]]
 name = "sanakirja-core"

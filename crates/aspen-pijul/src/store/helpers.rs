@@ -43,14 +43,14 @@ impl<B: BlobStore, K: KeyValueStore + ?Sized> PijulStore<B, K> {
         target_hashes: &[ChangeHash],
     ) -> Vec<ChangeHash> {
         // Tiger Style: Bound input size to prevent unbounded memory allocation
-        let target_hashes = if target_hashes.len() > aspen_constants::coordination::MAX_PIJUL_CHANGES_PER_SORT as usize
+        let target_hashes = if target_hashes.len() > crate::constants::MAX_PIJUL_CHANGES_PER_SORT as usize
         {
             tracing::warn!(
                 count = target_hashes.len(),
-                max = aspen_constants::coordination::MAX_PIJUL_CHANGES_PER_SORT,
+                max = crate::constants::MAX_PIJUL_CHANGES_PER_SORT,
                 "truncating change list to maximum allowed for topological sort"
             );
-            &target_hashes[..aspen_constants::coordination::MAX_PIJUL_CHANGES_PER_SORT as usize]
+            &target_hashes[..crate::constants::MAX_PIJUL_CHANGES_PER_SORT as usize]
         } else {
             target_hashes
         };
