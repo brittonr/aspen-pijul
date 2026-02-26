@@ -1,0 +1,14 @@
+[workspace]
+members = [
+    "crates/aspen-pijul",
+]
+resolver = "3"
+
+[workspace.dependencies]
+aspen-core = { path = "../aspen/crates/aspen-core" }
+aspen-blob = { path = "../aspen-blob/crates/aspen-blob" }
+aspen-constants = { path = "../aspen/crates/aspen-constants" }
+aspen-forge = { path = "../aspen-forge/crates/aspen-forge" }
+aspen-testing = { path = "../aspen/crates/aspen-testing" }
+aspen-client-api = { path = "../aspen/crates/aspen-client-api" }
+n0-future = "0.3.2"
